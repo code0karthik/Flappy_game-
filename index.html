@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flappy Bird Clone</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="gameCanvas" width="400" height="700"></canvas>
+        <div id="ui-layer">
+            <h1 id="score-display">0</h1>
+            <div id="start-screen" class="screen active">
+                <h2>FLAPPY CLONE</h2>
+                <p>Press Space or Click to Start</p>
+            </div>
+            <div id="game-over-screen" class="screen">
+                <h2>GAME OVER</h2>
+                <p>Score: <span id="final-score">0</span></p>
+                <p>Press Space or Click to Restart</p>
+            </div>
+        </div>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>
