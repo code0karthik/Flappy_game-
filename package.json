@@ -5,7 +5,8 @@
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "build:web": "mkdir -p dist && cp index.html style.css game.js dist/",
+    "watch": "node auto-commit.js",
+    "build:web": "mkdir -p dist && cp index.html style.css game.js background.jpeg dist/",
     "build:desktop": "electron-builder",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
