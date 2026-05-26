@@ -55,7 +55,7 @@ const bird = {
                 this.y = canvas.height - 50 - this.height;
                 gameOver();
             }
-            
+
             // Ceiling collision (optional, flappy bird usually lets you go above)
             if (this.y <= 0) {
                 this.y = 0;
@@ -66,11 +66,11 @@ const bird = {
             this.y = 150 + Math.cos(frames / 10) * 5;
         }
     },
-    
+
     flap() {
         this.velocity = this.jump;
     },
-    
+
     reset() {
         this.y = 150;
         this.velocity = 0;
@@ -154,7 +154,7 @@ const pipes = {
             }
         }
     },
-    
+
     reset() {
         this.items = [];
     }
@@ -166,7 +166,7 @@ const floor = {
     draw() {
         ctx.fillStyle = '#ded895';
         ctx.fillRect(0, canvas.height - this.height, canvas.width, this.height);
-        
+
         ctx.strokeStyle = '#000';
         ctx.lineWidth = 2;
         ctx.beginPath();
@@ -194,9 +194,9 @@ function resetGame() {
 function draw() {
     // Clear canvas
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    
+
     // Draw background (Sky is in CSS, but we could draw clouds here)
-    
+
     pipes.draw();
     floor.draw();
     bird.draw();
