@@ -13,7 +13,11 @@ let currentState = 'START'; // START, PLAYING, GAMEOVER
 
 // Bird Image
 const birdImg = new Image();
-birdImg.src = 'https://bs-uploads.toptal.io/blackfish-uploads/talent/1164252/picture/optimized/huge_03f001920890c3b8f0eeaec7631b15f8-4f5730157e9aa6c98ca98003f2448e01.jpg';
+birdImg.src = 'assets/bird.png';
+// Audio Effects
+const flapSound = new Audio('assets/flap.wav');
+const scoreSound = new Audio('assets/score.wav');
+const hitSound = new Audio('assets/fah.mp3');
 
 // Bird Object
 const bird = {
@@ -28,7 +32,7 @@ const bird = {
 
     draw() {
         // Draw the custom image
-        if (birdImg.complete) {
+        if (birdImg.complete && birdImg.naturalWidth > 0) {
             ctx.save();
             // Create a circular clipping path if you want the image to be round, 
             // since it's a square profile picture. Let's just draw it as a square/rectangle for now.
@@ -69,6 +73,8 @@ const bird = {
 
     flap() {
         this.velocity = this.jump;
+        flapSound.currentTime = 0;
+        flapSound.play().catch(e => console.log(e));
     },
 
     reset() {
@@ -81,7 +87,7 @@ const bird = {
 const pipes = {
     items: [],
     width: 50,
-    gap: 120,
+    gap: 180, // Increased from 120 to make the game easier
     dx: 2,
 
     draw() {
@@ -145,6 +151,8 @@ const pipes = {
                 score++;
                 scoreDisplay.innerText = score;
                 p.passed = true;
+                scoreSound.currentTime = 0;
+                scoreSound.play().catch(e => console.log(e));
             }
 
             // Remove off-screen pipes
@@ -177,6 +185,8 @@ const floor = {
 }
 
 function gameOver() {
+    hitSound.currentTime = 0;
+    hitSound.play().catch(e => console.log(e)); // Catch error in case it overlaps weirdly or browser blocks it
     currentState = 'GAMEOVER';
     finalScoreDisplay.innerText = score;
     gameOverScreen.classList.add('active');
